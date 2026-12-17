@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://xgofhxrjtp8w"]
+
+[ext_resource type="Script" uid="uid://nvmn78fk2ff2" path="res://Scripts/lobo_grande.gd" id="1_ywsxd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3cj3"]
+albedo_color = Color(0.2435413, 0.0007400103, 0.46836793, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ywsxd"]
+radius = 0.67041016
+height = 2.5063477
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hm8m0"]
+radius = 0.71435547
+height = 2.5444336
+
+[node name="Lobo_grande" type="CharacterBody3D" unique_id=1511989554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_ywsxd")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1859452211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25317383, 0)
+material_override = SubResource("StandardMaterial3D_s3cj3")
+mesh = SubResource("CapsuleMesh_ywsxd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1091675174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2722168, 0)
+shape = SubResource("CapsuleShape3D_hm8m0")

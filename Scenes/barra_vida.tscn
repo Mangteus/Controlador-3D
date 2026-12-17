@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://dmmpe4crliegk"]
+
+[ext_resource type="Script" uid="uid://dclisqnd25c2v" path="res://Scripts/barra_vida.gd" id="1_5wd0n"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_83os8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gbkoi"]
+bg_color = Color(0.32156864, 1, 0.2901961, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k0xpk"]
+bg_color = Color(0.326184, 0.326184, 0.32618386, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+shadow_color = Color(0, 0, 0, 0.27450982)
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_thh0t"]
+bg_color = Color(0.9997774, 0.23952931, 0.18286443, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="Barra_vida" type="ProgressBar" unique_id=44904935]
+top_level = true
+z_index = 1
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 241.0
+offset_bottom = 11.0
+theme_override_styles/background = SubResource("StyleBoxEmpty_83os8")
+theme_override_styles/fill = SubResource("StyleBoxFlat_gbkoi")
+value = 60.0
+fill_mode = 1
+show_percentage = false
+script = ExtResource("1_5wd0n")
+
+[node name="Barra_dano" type="ProgressBar" parent="." unique_id=185394843]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_k0xpk")
+theme_override_styles/fill = SubResource("StyleBoxFlat_thh0t")
+value = 80.0
+fill_mode = 1
+show_percentage = false
+
+[node name="Timer" type="Timer" parent="." unique_id=1083353734]
+wait_time = 0.4
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

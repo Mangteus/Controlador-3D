@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://cnciej8g6568y"]
+
+[ext_resource type="Script" uid="uid://upkl4bdanh1i" path="res://Scripts/lobo.gd" id="1_d5npa"]
+[ext_resource type="PackedScene" uid="uid://dmmpe4crliegk" path="res://Scenes/barra_vida.tscn" id="2_ooo7t"]
+[ext_resource type="PackedScene" uid="uid://bnyww0sbq7y0p" path="res://Modelos/Lobo.glb" id="2_p4ql6"]
+[ext_resource type="Texture2D" uid="uid://b7sed77r6orfh" path="res://Modelos/Lobo_loo.png" id="3_quxiy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p4ql6"]
+albedo_texture = ExtResource("3_quxiy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_quxiy"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.3
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1eb8a"]
+radius = 7.1345906
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_7rhvo"]
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p4ql6"]
+animation = &"Bite"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_2akpj"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_p4ql6"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8iefg"]
+animation = &"Knockback"
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_70huk"]
+xfade_time = 0.2
+input_0/name = "Idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "Run"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xwhde"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_p4ql6"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_gbkoi"]
+graph_offset = Vector2(-366.1842, 71.02611)
+nodes/output/position = Vector2(720, -32)
+nodes/Knockback_Animation/node = SubResource("AnimationNodeAnimation_8iefg")
+nodes/Knockback_Animation/position = Vector2(160, 368)
+nodes/Attack/node = SubResource("AnimationNodeOneShot_7rhvo")
+nodes/Attack/position = Vector2(192, 80)
+nodes/Movimentacao/node = SubResource("AnimationNodeTransition_70huk")
+nodes/Movimentacao/position = Vector2(-80, 112)
+nodes/Idle_Animation/node = SubResource("AnimationNodeAnimation_2akpj")
+nodes/Idle_Animation/position = Vector2(-352, 96)
+nodes/Run_Animation/node = SubResource("AnimationNodeAnimation_xwhde")
+nodes/Run_Animation/position = Vector2(-352, 288)
+nodes/Bite_Animation/node = SubResource("AnimationNodeAnimation_p4ql6")
+nodes/Bite_Animation/position = Vector2(-352, 480)
+nodes/Knockback/node = SubResource("AnimationNodeBlend2_p4ql6")
+nodes/Knockback/position = Vector2(480, 48)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_p4ql6")
+nodes/TimeScale/position = Vector2(-64, 352)
+node_connections = [&"output", 0, &"Knockback", &"Attack", 0, &"Movimentacao", &"Attack", 1, &"TimeScale", &"Movimentacao", 0, &"Idle_Animation", &"Movimentacao", 1, &"Run_Animation", &"Knockback", 0, &"Attack", &"Knockback", 1, &"Knockback_Animation", &"TimeScale", 0, &"Bite_Animation"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1eb8a"]
+radius = 0.6386719
+height = 2.215088
+
+[node name="Lobo" type="CharacterBody3D" unique_id=1179865590 groups=["Enemys"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 768
+script = ExtResource("1_d5npa")
+
+[node name="Visual" parent="." unique_id=1893016854 instance=ExtResource("2_p4ql6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0186415, 0)
+
+[node name="Skeleton3D" parent="Visual/Armature" parent_id_path=PackedInt32Array(1893016854, 424177082) index="0" unique_id=1639793289]
+bones/0/position = Vector3(-2.4757674e-07, 5.9925733, -6.010121)
+bones/0/rotation = Quaternion(0.7071068, -5.591473e-07, -5.591473e-07, 0.7071068)
+bones/1/rotation = Quaternion(0, 5.9604645e-07, 0, 1)
+bones/2/rotation = Quaternion(-0.24636433, -4.2364118e-08, 1.06706736e-07, 0.9691773)
+bones/3/rotation = Quaternion(0.24636434, 4.236416e-08, -1.0670676e-07, 0.96917737)
+bones/4/position = Vector3(-3.7246542, 4.296272, 0.5380762)
+bones/4/rotation = Quaternion(0.59509367, 6.4784356e-09, -3.0219954e-07, 0.80365646)
+bones/5/rotation = Quaternion(0.2168594, -1.2405103e-09, -4.3290928e-08, 0.97620285)
+bones/6/rotation = Quaternion(-0.7552124, 2.8651964e-08, 3.2710201e-07, 0.65548015)
+bones/7/position = Vector3(3.7246552, 4.296272, 0.5380727)
+bones/7/rotation = Quaternion(0.59509367, 3.3459503e-07, 4.3796458e-08, 0.80365646)
+bones/8/rotation = Quaternion(0.21685946, 9.644096e-09, 8.111988e-08, 0.97620285)
+bones/9/rotation = Quaternion(-0.7552125, -2.865195e-08, -3.2710207e-07, 0.6554801)
+bones/10/position = Vector3(-3.1087956, 1.5180032, 0.53807914)
+bones/10/rotation = Quaternion(0.5950935, 4.573637e-07, -6.3022543e-07, 0.80365646)
+bones/11/rotation = Quaternion(0.21685952, -9.647875e-09, -8.113757e-08, 0.9762028)
+bones/12/rotation = Quaternion(-0.7552124, 2.8651984e-08, 3.2710196e-07, 0.65548015)
+bones/13/position = Vector3(-2.4889913, -0.17076898, -0.10634735)
+bones/13/rotation = Quaternion(-0.6447557, -0.1644578, 0.6379535, 0.38763273)
+bones/14/rotation = Quaternion(0.10852424, -0.03226418, -0.28313106, 0.9523751)
+bones/15/rotation = Quaternion(0.24961844, -0.0033312794, -0.2775357, 0.92771417)
+bones/16/position = Vector3(3.1087978, 1.5180031, 0.53806907)
+bones/16/rotation = Quaternion(0.5950935, 7.8548015e-07, -2.842294e-07, 0.80365646)
+bones/17/rotation = Quaternion(0.21685952, 1.2366883e-09, 4.3273218e-08, 0.9762028)
+bones/18/rotation = Quaternion(-0.7552124, -2.8651941e-08, -3.2710193e-07, 0.65548015)
+bones/19/position = Vector3(2.4889908, -0.17076892, -0.10635474)
+bones/19/rotation = Quaternion(0.6447565, -0.16445833, 0.6379526, -0.38763273)
+bones/20/rotation = Quaternion(0.10852419, 0.03226395, 0.28313103, 0.9523751)
+bones/21/rotation = Quaternion(0.24961844, 0.0033312626, 0.27753568, 0.92771417)
+
+[node name="Corpo" parent="Visual/Armature/Skeleton3D" index="0" unique_id=2111818940]
+material_override = SubResource("StandardMaterial3D_p4ql6")
+material_overlay = SubResource("StandardMaterial3D_quxiy")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Visual/Armature/Skeleton3D" index="1" unique_id=1746850815]
+transform = Transform3D(1, 1.4210855e-14, -3.8941437e-07, -3.894143e-07, 0, -1.0000001, -7.1054274e-14, 1.0000001, 0, -2.475774e-07, 9.0256195, 9.77954)
+bone_name = "Cabeça"
+bone_idx = 3
+
+[node name="Damage_box" type="Area3D" parent="Visual/Armature/Skeleton3D/BoneAttachment3D" unique_id=1406000297]
+transform = Transform3D(0.99999994, -3.7451312e-07, -1.6370489e-14, 6.7762636e-21, -4.3711385e-08, 1, -3.7451315e-07, -1, -4.3711385e-08, 0, 10.149172, 0)
+collision_layer = 0
+collision_mask = 4
+
+[node name="D_B_colision" type="CollisionShape3D" parent="Visual/Armature/Skeleton3D/BoneAttachment3D/Damage_box" unique_id=293685940]
+transform = Transform3D(0.15988313, -0.98713607, 3.359906e-08, 0.98713607, 0.15988311, -3.6855772e-07, 3.5844465e-07, 9.2092975e-08, 1.0000001, 0, 0, 0)
+shape = SubResource("SphereShape3D_1eb8a")
+disabled = true
+debug_color = Color(0.9882353, 0, 0.32941177, 1)
+
+[node name="AnimationTree" type="AnimationTree" parent="Visual" unique_id=456722321]
+tree_root = SubResource("AnimationNodeBlendTree_gbkoi")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Attack/active = false
+parameters/Attack/internal_active = false
+parameters/Attack/request = 0
+parameters/Movimentacao/current_state = "Run"
+parameters/Movimentacao/transition_request = ""
+parameters/Movimentacao/current_index = 1
+parameters/Knockback/blend_amount = 0.0
+parameters/TimeScale/scale = 1.7000000000000028
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1613382336]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.36523616, 0.3287437)
+shape = SubResource("CapsuleShape3D_1eb8a")
+
+[node name="Barra_vida" parent="." unique_id=44904935 instance=ExtResource("2_ooo7t")]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -523.0
+offset_top = 7.0
+offset_right = -19.0
+offset_bottom = 28.0
+grow_horizontal = 0
+max_value = 10000.0
+value = 6000.0
+
+[node name="Barra_dano" parent="Barra_vida" index="0" unique_id=185394843]
+max_value = 10000.0
+value = 8000.0
+
+[node name="Timer" parent="Barra_vida" index="1" unique_id=1083353734]
+wait_time = 0.8
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1169114643]
+target_desired_distance = 2.0
+path_height_offset = 0.1
+
+[node name="Decison" type="Timer" parent="." unique_id=1972269291]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="target_reached" from="NavigationAgent3D" to="." method="_on_navigation_agent_3d_target_reached"]
+[connection signal="timeout" from="Decison" to="." method="_on_decison_timeout"]
+
+[editable path="Visual"]
+[editable path="Barra_vida"]

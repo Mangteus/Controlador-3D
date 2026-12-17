@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bmt6nvnnglf8"]
+
+[ext_resource type="Script" uid="uid://csuciu4ahdqrm" path="res://Scripts/nuvem.gd" id="1_ss1wn"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_gbkoi"]
+radius = 2.0
+height = 1.2
+radial_segments = 8
+rings = 3
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_k0xpk"]
+height = 1.1757813
+radius = 2.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1eb8a"]
+height = 1.2138672
+radius = 1.9853516
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gbkoi"]
+height = 0.37737274
+radius = 1.8867188
+
+[node name="Nuvem" type="CharacterBody3D" unique_id=1287528770]
+collision_layer = 0
+collision_mask = 32768
+script = ExtResource("1_ss1wn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=688853511]
+mesh = SubResource("SphereMesh_gbkoi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1164983095]
+shape = SubResource("CylinderShape3D_k0xpk")
+
+[node name="Base" type="Area3D" parent="." unique_id=324667599]
+collision_layer = 0
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Base" unique_id=1560659680]
+shape = SubResource("CylinderShape3D_1eb8a")
+disabled = true
+debug_color = Color(0, 0.6901961, 0.8039216, 1)
+
+[node name="Tranpolim" type="Area3D" parent="." unique_id=1562834680]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Tranpolim" unique_id=1821021794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47119117, 0)
+shape = SubResource("CylinderShape3D_gbkoi")
+debug_color = Color(0.8165712, 0.816571, 7.70092e-07, 1)
+
+[node name="Timer" type="Timer" parent="." unique_id=1758518594]
+wait_time = 5.0
+one_shot = true
+autostart = true
+
+[connection signal="body_entered" from="Tranpolim" to="." method="_on_tranpolim_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

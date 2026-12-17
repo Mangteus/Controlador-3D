@@ -1,0 +1,688 @@
+[gd_scene format=3 uid="uid://766jsikflxl"]
+
+[ext_resource type="Script" uid="uid://b5d2n3vnrxpv" path="res://Scripts/Player.gd" id="1_xhfnw"]
+[ext_resource type="PackedScene" uid="uid://difad8b0sa86n" path="res://Modelos/boneco.glb" id="2_cxr5p"]
+[ext_resource type="Texture2D" uid="uid://b1bpfso3rheoa" path="res://Modelos/Texturas/find.png" id="2_kne1u"]
+[ext_resource type="Texture2D" uid="uid://corot5rn7lr5q" path="res://Modelos/Texturas/lock.png" id="3_e80uo"]
+[ext_resource type="Texture2D" uid="uid://dkaj0xsd41bii" path="res://Modelos/Texturas/boneco_Olhos.png" id="3_tdg3f"]
+[ext_resource type="ArrayMesh" uid="uid://51odxl6doyui" path="res://Modelos/bastao_Cylinder.res" id="4_1e7my"]
+[ext_resource type="Animation" uid="uid://c70eqqshm6755" path="res://Animacoes/Falling.res" id="4_dtqjt"]
+[ext_resource type="Animation" uid="uid://0um8k8qqg8g1" path="res://Animacoes/Jump.res" id="5_5ncpa"]
+[ext_resource type="Animation" uid="uid://dg3fp6skdtgnr" path="res://Animacoes/Attack_01.res" id="5_miouo"]
+[ext_resource type="Animation" uid="uid://bpw6umhf61er" path="res://Animacoes/Idle_F.res" id="6_megsn"]
+[ext_resource type="Animation" uid="uid://mcmtr6w3rrkf" path="res://Animacoes/Attack_02.res" id="6_o3h8g"]
+[ext_resource type="Animation" uid="uid://dg8saoqsos4xw" path="res://Animacoes/Attack_03.res" id="7_1e7my"]
+[ext_resource type="Animation" uid="uid://24xbk0ftntav" path="res://Animacoes/Get_Weapon.res" id="9_arntx"]
+[ext_resource type="PackedScene" uid="uid://d0jptsofuplxe" path="res://Scenes/interface.tscn" id="12_o3h8g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dtqjt"]
+albedo_texture = ExtResource("3_tdg3f")
+texture_filter = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5ncpa"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+grow = true
+grow_amount = 0.015
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_1eb8a"]
+height = 2.1767578
+radius = 0.16015625
+
+[sub_resource type="Animation" id="Animation_cxr5p"]
+resource_name = "Idle"
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:Base")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.7368262, -0.020831643)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D:Coluna")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, -0.005648577, -1.44933e-07, -2.6398977e-08, 0.99998415)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = true
+tracks/2/enabled = true
+tracks/2/path = NodePath("Armature/Skeleton3D:Cabeça")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 0.006954611, 1.5947857e-07, 4.1198923e-08, 0.9999759)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = true
+tracks/3/enabled = true
+tracks/3/path = NodePath("Armature/Skeleton3D:Ombro.L")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.0016163839, 0.034402512, -0.97334146, 0.22676048)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = true
+tracks/4/enabled = true
+tracks/4/path = NodePath("Armature/Skeleton3D:Braço.L")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.06572063, -0.0013190978, -0.16818446, 0.98356146)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = true
+tracks/5/enabled = true
+tracks/5/path = NodePath("Armature/Skeleton3D:Ombro.R")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, -0.001616339, -0.034402505, 0.9733415, 0.22676057)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = true
+tracks/6/enabled = true
+tracks/6/path = NodePath("Armature/Skeleton3D:Braço.R")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.065720655, 0.0013190933, 0.1681845, 0.9835614)
+tracks/7/type = "rotation_3d"
+tracks/7/imported = true
+tracks/7/enabled = true
+tracks/7/path = NodePath("Armature/Skeleton3D:Cocha.L")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0.9984405, 0.009755666, -0.050867587, 0.0208294)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = true
+tracks/8/enabled = true
+tracks/8/path = NodePath("Armature/Skeleton3D:Perna.L")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.044146597, 2.1222457e-05, 0.008681421, 0.99898744)
+tracks/9/type = "rotation_3d"
+tracks/9/imported = true
+tracks/9/enabled = true
+tracks/9/path = NodePath("Armature/Skeleton3D:Pe.L")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, -0.6412223, -0.027764393, -0.021150896, 0.766561)
+tracks/10/type = "rotation_3d"
+tracks/10/imported = true
+tracks/10/enabled = true
+tracks/10/path = NodePath("Armature/Skeleton3D:Cocha.R")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.9984405, -0.009755663, 0.050867833, 0.020829396)
+tracks/11/type = "rotation_3d"
+tracks/11/imported = true
+tracks/11/enabled = true
+tracks/11/path = NodePath("Armature/Skeleton3D:Perna.R")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, 0.044146597, -2.1225718e-05, -0.008681412, 0.99898744)
+tracks/12/type = "rotation_3d"
+tracks/12/imported = true
+tracks/12/enabled = true
+tracks/12/path = NodePath("Armature/Skeleton3D:Pe.R")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, -0.6412223, 0.027764393, 0.0211509, 0.766561)
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Armature/Skeleton3D/BoneAttachment3D:bone_name")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": ["Holder"]
+}
+
+[sub_resource type="Animation" id="Animation_miouo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D/BoneAttachment3D:bone_name")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Holder"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D/BoneAttachment3D/Damage_box/D_B_colision:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_tdg3f"]
+resource_name = "Run"
+loop_mode = 1
+tracks/0/type = "position_3d"
+tracks/0/imported = true
+tracks/0/enabled = true
+tracks/0/path = NodePath("Armature/Skeleton3D:Base")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.7350382, -0.020831643, 0.033333335, 1, 0, 0.7518936, -0.020831643, 0.06666667, 1, 0, 0.7601927, -0.020831643, 0.1, 1, 0, 0.7712971, -0.020831643, 0.13333334, 1, 0, 0.78664744, -0.020831643, 0.16666667, 1, 0, 0.7977638, -0.020831643, 0.2, 1, 0, 0.7663307, -0.020831643, 0.23333333, 1, 0, 0.7262912, -0.020831643, 0.26666668, 1, 0, 0.6927231, -0.020831643, 0.3, 1, 0, 0.6694581, -0.020831643, 0.33333334, 1, 0, 0.6490809, -0.020831643, 0.36666667, 1, 0, 0.62093246, -0.020831643, 0.4, 1, 0, 0.59850264, -0.020831643, 0.43333334, 1, 0, 0.6150913, -0.020831643, 0.46666667, 1, 0, 0.6713012, -0.020831643, 0.5, 1, 0, 0.7350382, -0.020831643, 0.53333336, 1, 0, 0.7496394, -0.020831643, 0.56666666, 1, 0, 0.7590656, -0.020831643, 0.6, 1, 0, 0.7706699, -0.020831643, 0.6333333, 1, 0, 0.78539294, -0.020831643, 0.6666667, 1, 0, 0.7977638, -0.020831643, 0.7, 1, 0, 0.7663307, -0.020831643, 0.73333335, 1, 0, 0.7262911, -0.020831643, 0.76666665, 1, 0, 0.69272316, -0.020831643, 0.8, 1, 0, 0.6694581, -0.020831643, 0.8333333, 1, 0, 0.6490809, -0.020831643, 0.8666667, 1, 0, 0.62093246, -0.020831643, 0.9, 1, 0, 0.5985027, -0.020831643, 0.93333334, 1, 0, 0.59580046, -0.020831643, 0.96666664, 1, 0, 0.6330771, -0.020831643, 1, 1, 0, 0.7368262, -0.020831643)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = true
+tracks/1/enabled = true
+tracks/1/path = NodePath("Armature/Skeleton3D:Coluna")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.16595066, -1.384883e-07, -9.973933e-09, 0.9861341, 0.033333335, 1, 0.16579418, -0.04281264, 0.00720465, 0.98520434, 0.06666667, 1, 0.16561581, -0.06261437, 0.010536964, 0.9841442, 0.1, 1, 0.165357, -0.08333959, 0.014024688, 0.98260623, 0.13333334, 1, 0.16491994, -0.1097375, 0.018467037, 0.98000926, 0.16666667, 1, 0.16455746, -0.1275119, 0.021458188, 0.9778554, 0.2, 1, 0.16446048, -0.13185655, 0.022189312, 0.977279, 0.23333333, 1, 0.16401626, -0.1501288, 0.025264245, 0.97463936, 0.26666668, 1, 0.16401628, -0.15012878, 0.02526424, 0.97463936, 0.3, 1, 0.16446052, -0.13185652, 0.022189315, 0.97727907, 0.33333334, 1, 0.16455746, -0.1275119, 0.021458188, 0.9778554, 0.36666667, 1, 0.16512404, -0.0983035, 0.016542876, 0.98122215, 0.4, 1, 0.16543594, -0.07760967, 0.013060434, 0.9830754, 0.43333334, 1, 0.1656512, -0.059216905, 0.009965228, 0.9843545, 0.46666667, 1, 0.16583999, -0.036010172, 0.006059912, 0.98547643, 0.5, 1, 0.16595066, -1.5613794e-07, 7.6757e-09, 0.98613405, 0.53333336, 1, 0.16589934, 0.02451385, -0.0041253064, 0.9858294, 0.56666666, 1, 0.1657065, 0.05347527, -0.008999052, 0.98468316, 0.6, 1, 0.16535702, 0.08333934, -0.014024701, 0.9826062, 0.6333333, 1, 0.16491996, 0.10973722, -0.018467043, 0.9800093, 0.6666667, 1, 0.1645575, 0.12751164, -0.021458194, 0.9778554, 0.7, 1, 0.16446048, 0.13185623, -0.022189315, 0.97727907, 0.73333335, 1, 0.16401628, 0.15012851, -0.025264248, 0.9746393, 0.76666665, 1, 0.16401628, 0.15012853, -0.02526425, 0.9746393, 0.8, 1, 0.16446048, 0.13185625, -0.022189315, 0.9772791, 0.8333333, 1, 0.1645575, 0.12751164, -0.021458194, 0.9778554, 0.8666667, 1, 0.16512406, 0.09830321, -0.016542878, 0.9812222, 0.9, 1, 0.16543597, 0.077609405, -0.013060443, 0.9830754, 0.93333334, 1, 0.16555387, 0.06815833, -0.01146998, 0.98377585, 0.96666664, 1, 0.16571173, 0.052899074, -0.008902093, 0.9847142, 1, 1, 0.16594845, -0.005071665, 0.00085344736, 0.986121)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = true
+tracks/2/enabled = true
+tracks/2/path = NodePath("Armature/Skeleton3D:Cabeça")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.18212567, 1.5468096e-07, 2.005659e-08, 0.9832753)
+tracks/3/type = "rotation_3d"
+tracks/3/imported = true
+tracks/3/enabled = true
+tracks/3/path = NodePath("Armature/Skeleton3D:Ombro.L")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.0032362803, 0.034029756, -0.9552658, 0.29376656, 0.033333335, 1, -0.052471355, -0.1267539, -0.9474118, 0.28912157, 0.06666667, 1, -0.071279615, -0.18847257, -0.93709755, 0.28503615, 0.1, 1, -0.08234562, -0.2238934, -0.92862934, 0.28414536, 0.13333334, 1, -0.09528573, -0.26439828, -0.9163461, 0.2851739, 0.16666667, 1, -0.1074456, -0.30175436, -0.9023581, 0.2883568, 0.2, 1, -0.11999434, -0.3407124, -0.88524795, 0.29300618, 0.23333333, 1, -0.12940322, -0.37008673, -0.8709918, 0.29608107, 0.26666668, 1, -0.127121, -0.36305708, -0.8731599, 0.29936895, 0.3, 1, -0.11015206, -0.3120334, -0.89341354, 0.30383188, 0.33333334, 1, -0.08092192, -0.22828142, -0.91970664, 0.30899665, 0.36666667, 1, -0.021350093, -0.06452274, -0.9477582, 0.31166562, 0.4, 1, 0.025058944, 0.07706918, -0.94859254, 0.30594876, 0.43333334, 1, 0.044487413, 0.1534984, -0.9409312, 0.29850882, 0.46666667, 1, 0.042243388, 0.17052856, -0.93947273, 0.2941539, 0.5, 1, 0.041291412, 0.17831029, -0.9390933, 0.29086822, 0.56666666, 1, 0.041291427, 0.1783103, -0.93909335, 0.29086825, 0.6, 1, 0.049193144, 0.21122849, -0.93115914, 0.29309577, 0.6333333, 1, 0.06605688, 0.28244734, -0.9097699, 0.29694918, 0.6666667, 1, 0.08614831, 0.37001806, -0.87504387, 0.29993895, 0.7, 1, 0.09446428, 0.42143303, -0.8492236, 0.30379266, 0.8, 1, 0.12543431, 0.5457799, -0.7720272, 0.30060697, 0.8333333, 1, 0.13598609, 0.57504755, -0.7504456, 0.29607347, 0.8666667, 1, 0.1043892, 0.48199457, -0.8147652, 0.30486366, 0.9, 1, 0.0622324, 0.35499987, -0.87824416, 0.314308, 0.93333334, 1, 0.03308655, 0.25951967, -0.9113248, 0.31787118, 0.96666664, 1, 0.016921664, 0.17997396, -0.9317501, 0.3149044, 1, 1, -0.01207364, 0.005330743, -0.95578563, 0.29376838)
+tracks/4/type = "rotation_3d"
+tracks/4/imported = true
+tracks/4/enabled = true
+tracks/4/path = NodePath("Armature/Skeleton3D:Braço.L")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, 0.59542865, -0.21713199, -0.16998589, 0.7546014, 0.06666667, 1, 0.5954286, -0.217132, -0.16998589, 0.7546014, 0.1, 1, 0.60315645, -0.21948881, -0.1676792, 0.7482718, 0.13333334, 1, 0.621878, -0.22483024, -0.16178785, 0.7324915, 0.16666667, 1, 0.6502739, -0.23201197, -0.15204304, 0.70724624, 0.2, 1, 0.69407725, -0.23887336, -0.13421007, 0.6657206, 0.23333333, 1, 0.7262162, -0.24320835, -0.11984278, 0.63174164, 0.26666668, 1, 0.72439635, -0.23789683, -0.1205187, 0.6357124, 0.33333334, 1, 0.65599114, -0.20815141, -0.14876264, 0.71008337, 0.4, 1, 0.6998063, -0.22709656, -0.13125691, 0.66443205, 0.43333334, 1, 0.6843106, -0.22736534, -0.13676403, 0.6792052, 0.5, 1, 0.57065046, -0.20679903, -0.17449324, 0.77533495, 0.56666666, 1, 0.57065046, -0.20679903, -0.17449322, 0.77533495, 0.6, 1, 0.56063014, -0.20265403, -0.17436166, 0.783724, 0.6333333, 1, 0.5374853, -0.1931977, -0.17394969, 0.80220056, 0.6666667, 1, 0.50522923, -0.18031663, -0.17314449, 0.8259845, 0.7, 1, 0.4751246, -0.16983427, -0.17019297, 0.8464322, 0.73333335, 1, 0.45334786, -0.16252317, -0.16695464, 0.8603419, 0.76666665, 1, 0.45062166, -0.16304247, -0.16510072, 0.86203194, 0.8333333, 1, 0.47734046, -0.17744447, -0.16491948, 0.8446663, 0.9, 1, 0.3078167, -0.08751254, -0.16375059, 0.9331539, 0.93333334, 1, 0.2812929, -0.072440304, -0.16338931, 0.9428313, 0.96666664, 1, 0.37048435, -0.11263722, -0.16770174, 0.90660375, 1, 1, 0.5954286, -0.21713199, -0.16998589, 0.7546014)
+tracks/5/type = "rotation_3d"
+tracks/5/imported = true
+tracks/5/enabled = true
+tracks/5/path = NodePath("Armature/Skeleton3D:Ombro.R")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.04129145, -0.1783103, 0.93909323, 0.29086825, 0.06666667, 1, 0.041291464, -0.17831029, 0.93909323, 0.29086822, 0.1, 1, 0.04919318, -0.21122843, 0.93115926, 0.2930958, 0.13333334, 1, 0.06605694, -0.28244734, 0.9097699, 0.29694918, 0.16666667, 1, 0.08614834, -0.37001806, 0.87504387, 0.2999389, 0.2, 1, 0.09446434, -0.4214331, 0.8492236, 0.30379263, 0.3, 1, 0.12543434, -0.54577994, 0.7720272, 0.30060694, 0.33333334, 1, 0.1359861, -0.5750475, 0.7504456, 0.2960736, 0.36666667, 1, 0.10354226, -0.48342893, 0.8121592, 0.30979514, 0.4, 1, 0.061817408, -0.35577434, 0.877054, 0.31682745, 0.43333334, 1, 0.02936642, -0.23106198, 0.92108274, 0.31201723, 0.46666667, 1, 0.011118288, -0.12756224, 0.944951, 0.30111787, 0.5, 1, -0.0032362314, -0.034029737, 0.95526576, 0.2937666, 0.53333336, 1, -0.03176983, 0.06509402, 0.95354956, 0.29239827, 0.56666666, 1, -0.061073422, 0.15799867, 0.94269854, 0.28744715, 0.6, 1, -0.08296657, 0.22508776, 0.9283024, 0.28408942, 0.6333333, 1, -0.096516535, 0.26675686, 0.9155791, 0.28502712, 0.6666667, 1, -0.10744558, 0.30175442, 0.90235806, 0.28835675, 0.7, 1, -0.11975826, 0.3402712, 0.885435, 0.2930502, 0.73333335, 1, -0.12928626, 0.3698693, 0.8710931, 0.29610568, 0.76666665, 1, -0.12698665, 0.36375505, 0.87289846, 0.299341, 0.8, 1, -0.10989228, 0.31345552, 0.8929589, 0.3037993, 0.8333333, 1, -0.080921866, 0.22828142, 0.91970664, 0.30899668, 0.8666667, 1, -0.022408985, 0.056496643, 0.9483833, 0.31124765, 0.9, 1, 0.024526967, -0.08107734, 0.94839346, 0.30557314, 0.93333334, 1, 0.04558859, -0.14521447, 0.9416151, 0.30032554, 0.96666664, 1, 0.04445589, -0.15399686, 0.94105816, 0.29785618, 1, 1, 0.04129145, -0.17831026, 0.9390933, 0.29086822)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = true
+tracks/6/enabled = true
+tracks/6/path = NodePath("Armature/Skeleton3D:Braço.R")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.57065046, 0.206799, 0.17449324, 0.77533495, 0.06666667, 1, 0.57065046, 0.20679903, 0.17449324, 0.77533495, 0.1, 1, 0.56063014, 0.20265405, 0.17436165, 0.783724, 0.13333334, 1, 0.53748524, 0.19319773, 0.17394969, 0.8022006, 0.16666667, 1, 0.50522923, 0.18031663, 0.17314452, 0.8259845, 0.2, 1, 0.47512454, 0.16983426, 0.170193, 0.8464321, 0.23333333, 1, 0.4533479, 0.16252317, 0.16695465, 0.8603419, 0.26666668, 1, 0.45062166, 0.1630425, 0.16510077, 0.86203194, 0.33333334, 1, 0.47734043, 0.17744444, 0.1649195, 0.8446663, 0.4, 1, 0.30781654, 0.087512456, 0.1637506, 0.9331539, 0.43333334, 1, 0.33508533, 0.09661226, 0.16618687, 0.9223697, 0.5, 1, 0.5954286, 0.21713199, 0.16998594, 0.7546014, 0.56666666, 1, 0.59542865, 0.217132, 0.16998592, 0.7546014, 0.6, 1, 0.60315645, 0.21948889, 0.16767924, 0.74827176, 0.6333333, 1, 0.6218781, 0.22483034, 0.16178796, 0.73249143, 0.6666667, 1, 0.6502739, 0.23201197, 0.15204307, 0.70724624, 0.7, 1, 0.6940773, 0.23887342, 0.13421011, 0.66572064, 0.73333335, 1, 0.7262162, 0.24320838, 0.11984278, 0.6317416, 0.76666665, 1, 0.7243964, 0.23789689, 0.12051867, 0.6357124, 0.8333333, 1, 0.6559911, 0.20815141, 0.14876269, 0.7100834, 0.9, 1, 0.6998063, 0.22709659, 0.13125691, 0.66443205, 0.93333334, 1, 0.70373696, 0.23060496, 0.12934719, 0.6594278, 0.96666664, 1, 0.6706713, 0.22503632, 0.14177983, 0.6924285, 1, 1, 0.57065046, 0.20679903, 0.17449324, 0.77533495)
+tracks/7/type = "rotation_3d"
+tracks/7/imported = true
+tracks/7/enabled = true
+tracks/7/path = NodePath("Armature/Skeleton3D:Cocha.L")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, -0.95482683, 1.2977893e-06, -4.459769e-06, 0.29716313, 0.033333335, 1, -0.92921937, 1.6186492e-06, -4.339008e-06, 0.36952877, 0.06666667, 1, -0.9183365, 1.735118e-06, -4.2900447e-06, 0.39580062, 0.1, 1, -0.91483486, 1.7493381e-06, -4.2746537e-06, 0.40382814, 0.16666667, 1, -0.9105915, 1.8127309e-06, -4.2555557e-06, 0.41330773, 0.2, 1, -0.899828, 1.9144802e-06, -4.2049337e-06, 0.43624482, 0.23333333, 1, -0.8900895, 2.0011519e-06, -4.1602807e-06, 0.4557858, 0.26666668, 1, -0.90174305, 1.8968213e-06, -4.215785e-06, 0.43227267, 0.3, 1, -0.9364991, 1.534934e-06, -4.377575e-06, 0.35067007, 0.33333334, 1, -0.9752731, 9.602828e-07, -4.553745e-06, 0.22100325, 0.36666667, 1, -0.9983597, -2.7209552e-07, -4.667022e-06, -0.057254072, 0.4, 1, 0.94479555, 1.4679787e-06, 4.406844e-06, 0.32766053, 0.43333334, 1, 0.8610092, 2.2672627e-06, 4.0092696e-06, 0.50858957, 0.46666667, 1, 0.7986094, 2.6790285e-06, 3.7209957e-06, 0.6018498, 0.5, 1, 0.7500811, 2.94162e-06, 3.4994962e-06, 0.6613459, 0.53333336, 1, 0.7317755, 3.0307149e-06, 3.4144614e-06, 0.68154573, 0.56666666, 1, 0.71970403, 3.0868669e-06, 3.3579977e-06, 0.694281, 0.6, 1, 0.7147182, 3.109488e-06, 3.3345784e-06, 0.6994125, 0.6666667, 1, 0.7147182, 3.109488e-06, 3.3345784e-06, 0.6994125, 0.7, 1, 0.7831204, 2.767443e-06, 3.6520958e-06, 0.6218703, 0.73333335, 1, 0.85566235, 2.306902e-06, 3.9911106e-06, 0.5175345, 0.76666665, 1, 0.90019715, 1.9444865e-06, 4.1990993e-06, 0.4354825, 0.8, 1, 0.9195684, 1.7564562e-06, 4.289008e-06, 0.39293, 0.8333333, 1, 0.93162423, 1.6260685e-06, 4.3460327e-06, 0.3634231, 0.8666667, 1, 0.95229965, 1.3685192e-06, 4.4413937e-06, 0.30516458, 0.9, 1, 0.9706873, 1.0819165e-06, 4.527614e-06, 0.24034575, 0.93333334, 1, 0.98437464, 7.976939e-07, 4.5913503e-06, 0.17608675, 0.96666664, 1, 0.99915403, 2.005078e-07, 4.6608093e-06, 0.04112567, 1, 1, -0.9505457, 1.3572899e-06, -4.439552e-06, 0.31058463)
+tracks/8/type = "rotation_3d"
+tracks/8/imported = true
+tracks/8/enabled = true
+tracks/8/path = NodePath("Armature/Skeleton3D:Perna.L")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = PackedFloat32Array(0, 1, 0.16028868, -1.2546601e-08, 1.4729917e-06, 0.9870702, 0.033333335, 1, 0.0794214, -1.4193619e-08, 7.392284e-07, 0.99684113, 0.06666667, 1, 0.05141432, -1.4739475e-08, 4.85073e-07, 0.9986775, 0.1, 1, 0.0974178, -1.3835803e-08, 9.0253275e-07, 0.99524355, 0.13333334, 1, 0.20863202, -1.1511174e-08, 1.9115835e-06, 0.9779942, 0.16666667, 1, 0.3456973, -8.357867e-09, 3.1548425e-06, 0.9383461, 0.2, 1, 0.42339432, -6.4139822e-09, 3.8594144e-06, 0.90594554, 0.23333333, 1, 0.48074803, -4.8982622e-09, 4.379415e-06, 0.87685883, 0.26666668, 1, 0.5328942, -3.4533203e-09, 4.8521224e-06, 0.84618187, 0.3, 1, 0.5920685, -1.7271753e-09, 5.388438e-06, 0.80588764, 0.33333334, 1, 0.6669125, 6.090671e-10, 6.0665925e-06, 0.7451361, 0.36666667, 1, 0.7825803, 4.6709534e-09, 7.114119e-06, 0.62254965, 0.4, 1, 0.8583176, 7.789913e-09, 7.799484e-06, 0.5131189, 0.43333334, 1, 0.87512434, 8.560349e-09, 7.951481e-06, 0.48389828, 0.46666667, 1, 0.84443796, 7.1798887e-09, 7.6739325e-06, 0.53565335, 0.5, 1, 0.7995373, 5.325898e-09, 7.267618e-06, 0.60061646, 0.53333336, 1, 0.7592214, 3.792755e-09, 6.9026437e-06, 0.6508326, 0.56666666, 1, 0.7237735, 2.5224682e-09, 6.581646e-06, 0.6900377, 0.6, 1, 0.68917346, 1.3408338e-09, 6.2682575e-06, 0.7245964, 0.6333333, 1, 0.6449319, -9.883877e-11, 5.867457e-06, 0.76424, 0.6666667, 1, 0.5726134, -2.3077793e-09, 5.212126e-06, 0.81982553, 0.7, 1, 0.38998207, -7.267389e-09, 3.5564465e-06, 0.9208225, 0.73333335, 1, 0.23059885, -1.1030973e-08, 2.1108638e-06, 0.9730489, 0.76666665, 1, 0.23689556, -1.0890628e-08, 2.1679841e-06, 0.9715352, 0.8, 1, 0.39582512, -7.1195507e-09, 3.6094316e-06, 0.91832596, 0.8333333, 1, 0.5452598, -3.1019292e-09, 4.9642085e-06, 0.83826715, 0.8666667, 1, 0.5487451, -1.5994308e-09, 4.963418e-06, 0.83598983, 0.9, 1, 0.5506039, -2.2465507e-09, 4.996457e-06, 0.8347667, 0.93333334, 1, 0.53316987, -3.4456686e-09, 4.8546244e-06, 0.84600824, 0.96666664, 1, 0.43810654, -6.032008e-09, 3.992815e-06, 0.89892316, 1, 1, 0.14675647, -1.2829895e-08, 1.3502141e-06, 0.9891727)
+tracks/9/type = "rotation_3d"
+tracks/9/imported = true
+tracks/9/enabled = true
+tracks/9/path = NodePath("Armature/Skeleton3D:Pe.L")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = PackedFloat32Array(0, 1, -0.68985087, -6.337744e-08, -6.1897963e-06, 0.7239516, 0.033333335, 1, -0.6414894, -6.7157615e-08, -5.7558645e-06, 0.76713204, 0.06666667, 1, -0.6167719, -6.8909074e-08, -5.5340824e-06, 0.7871419, 0.1, 1, -0.5830387, -7.1124035e-08, -5.2314062e-06, 0.81244445, 0.13333334, 1, -0.53477806, -7.397358e-08, -4.79838e-06, 0.8449925, 0.16666667, 1, -0.49864024, -7.5883726e-08, -4.4741278e-06, 0.86680907, 0.23333333, 1, -0.5786246, -7.139992e-08, -5.1917996e-06, 0.8155941, 0.26666668, 1, -0.5686062, -7.2014004e-08, -5.101908e-06, 0.8226099, 0.33333334, 1, -0.44473246, -7.840922e-08, -3.990432e-06, 0.8956635, 0.4, 1, -0.44473243, -7.84089e-08, -3.990432e-06, 0.8956635, 0.43333334, 1, -0.41581064, -7.9616036e-08, -3.7309273e-06, 0.9094513, 0.5, 1, -0.29615828, -8.36152e-08, -2.65733e-06, 0.95513886, 0.53333336, 1, -0.4050763, -8.0038156e-08, -3.6346128e-06, 0.9142829, 0.56666666, 1, -0.5370807, -7.384407e-08, -4.819042e-06, 0.8435309, 0.6, 1, -0.6414837, -6.715565e-08, -5.7558136e-06, 0.7671367, 0.6333333, 1, -0.70756406, -6.1859595e-08, -6.3487296e-06, 0.7066492, 0.6666667, 1, -0.7519399, -5.7708547e-08, -6.746899e-06, 0.6592317, 0.7, 1, -0.7723899, -5.5599692e-08, -6.9303883e-06, 0.63514864, 0.73333335, 1, -0.7862433, -5.4091487e-08, -7.0546903e-06, 0.6179171, 0.76666665, 1, -0.78353333, -5.4392313e-08, -7.0303745e-06, 0.6213499, 0.8333333, 1, -0.74793196, -5.8106558e-08, -6.7109368e-06, 0.6637754, 0.9, 1, -0.85122323, -4.5940872e-08, -7.6377355e-06, 0.52480394, 0.93333334, 1, -0.86556274, -4.3839396e-08, -7.766399e-06, 0.50080043, 0.96666664, 1, -0.82456577, -4.9526864e-08, -7.398546e-06, 0.5657662, 1, 1, -0.6848267, -6.379328e-08, -6.144715e-06, 0.728706)
+tracks/10/type = "rotation_3d"
+tracks/10/imported = true
+tracks/10/enabled = true
+tracks/10/path = NodePath("Armature/Skeleton3D:Cocha.R")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = PackedFloat32Array(0, 1, 0.7500811, -3.0917415e-06, -3.3145318e-06, 0.6613459, 0.033333335, 1, 0.725106, -3.2188482e-06, -3.2042196e-06, 0.6886373, 0.06666667, 1, 0.7163161, -3.2613984e-06, -3.1649888e-06, 0.697776, 0.1, 1, 0.7147182, -3.2690139e-06, -3.1576606e-06, 0.6994126, 0.16666667, 1, 0.7147182, -3.269014e-06, -3.1576606e-06, 0.6994125, 0.2, 1, 0.78261685, -2.9107964e-06, -3.4574346e-06, 0.6225038, 0.23333333, 1, 0.8554529, -2.4233796e-06, -3.7814934e-06, 0.5178808, 0.26666668, 1, 0.90119267, -2.029768e-06, -3.984981e-06, 0.43341872, 0.3, 1, 0.92135936, -1.821377e-06, -4.074187e-06, 0.3887118, 0.33333334, 1, 0.93162423, -1.7035131e-06, -4.120753e-06, 0.3634231, 0.36666667, 1, 0.9466592, -1.5114941e-06, -4.1869753e-06, 0.32223648, 0.4, 1, 0.96848756, -1.1703328e-06, -4.284586e-06, 0.24906221, 0.43333334, 1, 0.9946877, -4.8886693e-07, -4.4003054e-06, 0.10293979, 0.46666667, 1, -0.9946156, -4.748124e-07, 4.401176e-06, 0.10363319, 0.5, 1, -0.9548268, -1.3778038e-06, 4.2353895e-06, 0.29716313, 0.53333336, 1, -0.9343793, -1.6537854e-06, 4.1443295e-06, 0.35627997, 0.56666666, 1, -0.9211271, -1.8077274e-06, 4.0876957e-06, 0.38926208, 0.6, 1, -0.91522115, -1.8598572e-06, 4.0627506e-06, 0.4029519, 0.6333333, 1, -0.9135063, -1.8661801e-06, 4.05498e-06, 0.40682468, 0.6666667, 1, -0.9105915, -1.9199597e-06, 4.0428345e-06, 0.41330773, 0.7, 1, -0.899828, -2.027064e-06, 3.9949978e-06, 0.43624485, 0.73333335, 1, -0.8900895, -2.1182925e-06, 3.9528527e-06, 0.4557858, 0.76666665, 1, -0.90058327, -2.019738e-06, 4.000177e-06, 0.43468374, 0.8, 1, -0.9346093, -1.6508791e-06, 4.149631e-06, 0.35567614, 0.8333333, 1, -0.9752731, -1.0223685e-06, 4.3237587e-06, 0.22100325, 0.8666667, 1, -0.9960868, 4.2121718e-07, 4.419062e-06, -0.08838141, 0.9, 1, 0.9395675, -1.6053339e-06, -4.155775e-06, 0.3423639, 0.93333334, 1, 0.8827838, -2.199073e-06, -3.895384e-06, 0.46977967, 0.96666664, 1, 0.84809375, -2.4790206e-06, -3.743244e-06, 0.5298462, 1, 1, 0.74472237, -3.119819e-06, -3.2908647e-06, 0.66737443)
+tracks/11/type = "rotation_3d"
+tracks/11/imported = true
+tracks/11/enabled = true
+tracks/11/path = NodePath("Armature/Skeleton3D:Perna.R")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = PackedFloat32Array(0, 1, 0.7995373, 2.4547817e-09, -7.2617727e-06, 0.60061646, 0.033333335, 1, 0.7408175, 4.08427e-09, -6.7294604e-06, 0.67170644, 0.06666667, 1, 0.714102, 4.762799e-09, -6.487242e-06, 0.70004165, 0.1, 1, 0.687697, 5.401476e-09, -6.247818e-06, 0.72599787, 0.13333334, 1, 0.64181495, 6.4444228e-09, -5.8317546e-06, 0.76685965, 0.16666667, 1, 0.5726134, 7.880729e-09, -5.204149e-06, 0.81982553, 0.2, 1, 0.3906455, 1.1052537e-08, -3.5535052e-06, 0.9205412, 0.23333333, 1, 0.23094952, 1.327083e-08, -2.104577e-06, 0.9729657, 0.26666668, 1, 0.23689571, 1.3196233e-08, -2.158532e-06, 0.9715351, 0.3, 1, 0.39582515, 1.0971893e-08, -3.6004967e-06, 0.9183259, 0.33333334, 1, 0.5452598, 8.4082465e-09, -4.9560517e-06, 0.83826715, 0.36666667, 1, 0.5487451, 6.9397244e-09, -4.955284e-06, 0.83598983, 0.4, 1, 0.5506039, 7.605148e-09, -4.9883347e-06, 0.8347667, 0.43333334, 1, 0.48765087, 9.45721e-09, -4.433502e-06, 0.8730387, 0.46666667, 1, 0.3432154, 1.1758916e-08, -3.1231962e-06, 0.9392567, 0.5, 1, 0.16028868, 1.4107396e-08, -1.4633869e-06, 0.98707026, 0.53333336, 1, 0.0943111, 1.4816906e-08, -8.646548e-07, 0.9955428, 0.56666666, 1, 0.058876112, 1.516883e-08, -5.430741e-07, 0.9982654, 0.6, 1, 0.09741793, 1.4784467e-08, -8.9284947e-07, 0.9952436, 0.6333333, 1, 0.20863196, 1.354219e-08, -1.9020665e-06, 0.9779942, 0.6666667, 1, 0.3456973, 1.1722508e-08, -3.1457123e-06, 0.9383461, 0.7, 1, 0.42339438, 1.05346e-08, -3.8506005e-06, 0.90594554, 0.73333335, 1, 0.48074806, 9.576853e-09, -4.3708833e-06, 0.8768588, 0.76666665, 1, 0.5328942, 8.639593e-09, -4.8438887e-06, 0.846182, 0.8, 1, 0.5920685, 7.489592e-09, -5.3805966e-06, 0.8058877, 0.8333333, 1, 0.6669125, 5.881037e-09, -6.059342e-06, 0.7451361, 0.8666667, 1, 0.7825803, 2.9454315e-09, -7.1080626e-06, 0.6225498, 0.9, 1, 0.85831743, 5.630373e-10, -7.794491e-06, 0.51311916, 0.93333334, 1, 0.8837868, -3.713979e-10, -8.025252e-06, 0.46788988, 0.96666664, 1, 0.8621225, 4.2832132e-10, -7.828968e-06, 0.50670016, 1, 1, 0.7920413, 2.674946e-09, -7.1938266e-06, 0.6104675)
+tracks/12/type = "rotation_3d"
+tracks/12/imported = true
+tracks/12/enabled = true
+tracks/12/path = NodePath("Armature/Skeleton3D:Pe.R")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = PackedFloat32Array(0, 1, -0.29615834, 8.3615255e-08, 2.65733e-06, 0.95513886, 0.033333335, 1, -0.5001538, 7.580536e-08, 4.48771e-06, 0.86593664, 0.06666667, 1, -0.5813033, 7.123098e-08, 5.2158357e-06, 0.81368697, 0.1, 1, -0.6414836, 6.7155405e-08, 5.755812e-06, 0.7671367, 0.13333334, 1, -0.7075641, 6.1859595e-08, 6.348729e-06, 0.7066492, 0.16666667, 1, -0.7519399, 5.7708547e-08, 6.7468986e-06, 0.6592317, 0.2, 1, -0.7723899, 5.560017e-08, 6.930389e-06, 0.6351487, 0.23333333, 1, -0.7862432, 5.4091714e-08, 7.0546894e-06, 0.6179172, 0.26666668, 1, -0.78353333, 5.4392192e-08, 7.0303745e-06, 0.6213499, 0.33333334, 1, -0.74793196, 5.8106558e-08, 6.7109368e-06, 0.6637754, 0.4, 1, -0.8512233, 4.5940276e-08, 7.637735e-06, 0.5248038, 0.43333334, 1, -0.8466332, 4.6585892e-08, 7.596549e-06, 0.53217703, 0.46666667, 1, -0.7817857, 5.4585534e-08, 7.014695e-06, 0.6235472, 0.5, 1, -0.68985087, 6.337712e-08, 6.189796e-06, 0.7239516, 0.53333336, 1, -0.6509163, 6.64588e-08, 5.840448e-06, 0.7591496, 0.56666666, 1, -0.6216217, 6.857448e-08, 5.5775986e-06, 0.7833176, 0.6, 1, -0.58468354, 7.102078e-08, 5.2461646e-06, 0.81126153, 0.6333333, 1, -0.53819776, 7.378351e-08, 4.8290635e-06, 0.8428186, 0.6666667, 1, -0.49864024, 7.58836e-08, 4.4741278e-06, 0.86680907, 0.73333335, 1, -0.5786246, 7.139986e-08, 5.1917996e-06, 0.8155941, 0.76666665, 1, -0.56860626, 7.201422e-08, 5.1019083e-06, 0.8226098, 0.8333333, 1, -0.44473246, 7.840916e-08, 3.9904326e-06, 0.8956635, 0.9, 1, -0.44473246, 7.8409286e-08, 3.9904326e-06, 0.8956635, 0.93333334, 1, -0.43796468, 7.870073e-08, 3.9297074e-06, 0.8989922, 0.96666664, 1, -0.4073922, 7.994919e-08, 3.6553915e-06, 0.9132534, 1, 1, -0.32395056, 8.282136e-08, 2.9067e-06, 0.946074)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dtqjt"]
+_data = {
+&"Attack_01": ExtResource("5_miouo"),
+&"Attack_02": ExtResource("6_o3h8g"),
+&"Attack_03": ExtResource("7_1e7my"),
+&"Falling": ExtResource("4_dtqjt"),
+&"Get_Weapon": ExtResource("9_arntx"),
+&"Idle": SubResource("Animation_cxr5p"),
+&"Idle_F": ExtResource("6_megsn"),
+&"Jump": ExtResource("5_5ncpa"),
+&"RESET": SubResource("Animation_miouo"),
+&"Run": SubResource("Animation_tdg3f")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1e7my"]
+animation = &"Attack_01"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_arntx"]
+animation = &"Attack_02"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lslt6"]
+animation = &"Attack_03"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ulo2v"]
+animation = &"Get_Weapon"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_tdg3f"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_1iu4k"]
+animation = &"Idle_F"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_wi0c6"]
+animation = &"Jump"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dtqjt"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_m0x7a"]
+animation = &"Get_Weapon"
+play_mode = 1
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_5v66d"]
+fadein_time = 0.1
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_x63xi"]
+fadein_time = 0.1
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_i2e8t"]
+fadein_time = 0.1
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_70hv0"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D/BoneAttachment3D:bone_name", "Armature/Skeleton3D:Arma", "Armature/Skeleton3D:Braço.L", "Armature/Skeleton3D:Braço.R", "Armature/Skeleton3D:Mao.R", "Armature/Skeleton3D:Ombro.L", "Armature/Skeleton3D:Ombro.R"]
+fadein_time = 0.1
+fadeout_time = 0.1
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_qidb7"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D/BoneAttachment3D:bone_idx", "Armature/Skeleton3D/BoneAttachment3D:bone_name", "Armature/Skeleton3D:Arma", "Armature/Skeleton3D:Braço.L", "Armature/Skeleton3D:Braço.R", "Armature/Skeleton3D:Mao.R", "Armature/Skeleton3D:Ombro.L", "Armature/Skeleton3D:Ombro.R"]
+
+[sub_resource type="AnimationNodeTransition" id="AnimationNodeTransition_m0x7a"]
+xfade_time = 0.1
+input_0/name = "Idle"
+input_0/auto_advance = false
+input_0/break_loop_at_end = false
+input_0/reset = true
+input_1/name = "Run"
+input_1/auto_advance = false
+input_1/break_loop_at_end = false
+input_1/reset = true
+input_2/name = "Jump"
+input_2/auto_advance = false
+input_2/break_loop_at_end = false
+input_2/reset = true
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_miouo"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D/BoneAttachment3D/Damage_box/D_B_colision:disabled", "Armature/Skeleton3D/BoneAttachment3D:bone_idx", "Armature/Skeleton3D/BoneAttachment3D:bone_name", "Armature/Skeleton3D:Arma", "Armature/Skeleton3D:Braço.L", "Armature/Skeleton3D:Braço.R", "Armature/Skeleton3D:Mao.R", "Armature/Skeleton3D:Ombro.L", "Armature/Skeleton3D:Ombro.R"]
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_8flut"]
+filter_enabled = true
+filters = ["Armature/Skeleton3D/BoneAttachment3D:bone_idx", "Armature/Skeleton3D/BoneAttachment3D:bone_name", "Armature/Skeleton3D:Arma", "Armature/Skeleton3D:Braço.L", "Armature/Skeleton3D:Braço.R", "Armature/Skeleton3D:Mao.R", "Armature/Skeleton3D:Ombro.L", "Armature/Skeleton3D:Ombro.R"]
+fadein_time = 0.1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_miouo"]
+animation = &"Attack_01"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_arntx"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_lslt6"]
+graph_offset = Vector2(-388.8, 80.8)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_miouo")
+nodes/Animation/position = Vector2(-89.21794, 220.03072)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_arntx")
+nodes/TimeScale/position = Vector2(116.94784, 166.98221)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5v66d"]
+animation = &"Get_Weapon"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_x63xi"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_i2e8t"]
+graph_offset = Vector2(-402.6665, -20.894917)
+nodes/output/position = Vector2(272, 112)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_5v66d")
+nodes/Animation/position = Vector2(-160, 144)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_x63xi")
+nodes/TimeScale/position = Vector2(64, 112)
+node_connections = [&"output", 0, &"TimeScale", &"TimeScale", 0, &"Animation"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8flut"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ulo2v"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_1iu4k"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_u7x0b"]
+states/BlendTree/node = SubResource("AnimationNodeBlendTree_i2e8t")
+states/BlendTree/position = Vector2(344.40002, 101.152)
+"states/BlendTree 2/node" = SubResource("AnimationNodeBlendTree_lslt6")
+"states/BlendTree 2/position" = Vector2(565.8, 102.47839)
+states/End/position = Vector2(759.2, 100.895996)
+transitions = ["Start", "BlendTree", SubResource("AnimationNodeStateMachineTransition_8flut"), "BlendTree", "BlendTree 2", SubResource("AnimationNodeStateMachineTransition_ulo2v"), "BlendTree 2", "End", SubResource("AnimationNodeStateMachineTransition_1iu4k")]
+graph_offset = Vector2(47, 1)
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_miouo"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_o3h8g"]
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_1e7my"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_dtqjt"]
+graph_offset = Vector2(362.84262, -482.35635)
+nodes/output/position = Vector2(1344, -544)
+nodes/Anim_Idle/node = SubResource("AnimationNodeAnimation_tdg3f")
+nodes/Anim_Idle/position = Vector2(-880, -352)
+nodes/Anim_Run/node = SubResource("AnimationNodeAnimation_dtqjt")
+nodes/Anim_Run/position = Vector2(-880, -176)
+nodes/Anim_Jump/node = SubResource("AnimationNodeAnimation_wi0c6")
+nodes/Anim_Jump/position = Vector2(-880, 0)
+nodes/Anim_Attack_01/node = SubResource("AnimationNodeAnimation_1e7my")
+nodes/Anim_Attack_01/position = Vector2(176, 112)
+nodes/Anim_Attack_02/node = SubResource("AnimationNodeAnimation_arntx")
+nodes/Anim_Attack_02/position = Vector2(464, 32)
+nodes/Anim_Attack_03/node = SubResource("AnimationNodeAnimation_lslt6")
+nodes/Anim_Attack_03/position = Vector2(672, -16)
+nodes/Anim_Idle_F/node = SubResource("AnimationNodeAnimation_1iu4k")
+nodes/Anim_Idle_F/position = Vector2(-624, 32)
+nodes/Anim_Get_Weapon/node = SubResource("AnimationNodeAnimation_ulo2v")
+nodes/Anim_Get_Weapon/position = Vector2(-448, 0)
+nodes/Movimentacao/node = SubResource("AnimationNodeTransition_m0x7a")
+nodes/Movimentacao/position = Vector2(-640, -240)
+nodes/Pegar_arma/node = SubResource("AnimationNodeOneShot_8flut")
+nodes/Pegar_arma/position = Vector2(-192, -320)
+nodes/Idle_Switch/node = SubResource("AnimationNodeBlend2_qidb7")
+nodes/Idle_Switch/position = Vector2(-448, -272)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_m0x7a")
+nodes/Animation/position = Vector2(192, -80)
+nodes/Guardar_arma/node = SubResource("AnimationNodeOneShot_70hv0")
+nodes/Guardar_arma/position = Vector2(496, -448)
+nodes/Attack_01/node = SubResource("AnimationNodeOneShot_5v66d")
+nodes/Attack_01/position = Vector2(704, -480)
+nodes/Attack_02/node = SubResource("AnimationNodeOneShot_x63xi")
+nodes/Attack_02/position = Vector2(912, -512)
+nodes/Attack_03/node = SubResource("AnimationNodeOneShot_i2e8t")
+nodes/Attack_03/position = Vector2(1120, -544)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_1e7my")
+nodes/TimeScale/position = Vector2(496, -160)
+"nodes/TimeScale 2/node" = SubResource("AnimationNodeTimeScale_miouo")
+"nodes/TimeScale 2/position" = Vector2(704, -192)
+"nodes/TimeScale 3/node" = SubResource("AnimationNodeTimeScale_o3h8g")
+"nodes/TimeScale 3/position" = Vector2(928, -224)
+nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_u7x0b")
+nodes/StateMachine/position = Vector2(-192, -32)
+nodes/Pegar_arma+atacar/node = SubResource("AnimationNodeOneShot_miouo")
+nodes/Pegar_arma+atacar/position = Vector2(128, -416)
+node_connections = [&"output", 0, &"Attack_03", &"Movimentacao", 0, &"Anim_Idle", &"Movimentacao", 1, &"Anim_Run", &"Movimentacao", 2, &"Anim_Jump", &"Pegar_arma", 0, &"Idle_Switch", &"Pegar_arma", 1, &"Anim_Get_Weapon", &"Idle_Switch", 0, &"Movimentacao", &"Idle_Switch", 1, &"Anim_Idle_F", &"Guardar_arma", 0, &"Pegar_arma+atacar", &"Guardar_arma", 1, &"Animation", &"Attack_01", 0, &"Guardar_arma", &"Attack_01", 1, &"TimeScale", &"Attack_02", 0, &"Attack_01", &"Attack_02", 1, &"TimeScale 2", &"Attack_03", 0, &"Attack_02", &"Attack_03", 1, &"TimeScale 3", &"TimeScale", 0, &"Anim_Attack_01", &"TimeScale 2", 0, &"Anim_Attack_02", &"TimeScale 3", 0, &"Anim_Attack_03", &"Pegar_arma+atacar", 0, &"Pegar_arma", &"Pegar_arma+atacar", 1, &"StateMachine"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1eb8a"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1eb8a"]
+radius = 10.278835
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1eb8a"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_kne1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_e80uo")
+}],
+"loop": 1,
+"name": &"Find",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody3D" unique_id=2049471322]
+collision_layer = 6
+collision_mask = 32768
+script = ExtResource("1_xhfnw")
+
+[node name="boneco" parent="." unique_id=445697778 instance=ExtResource("2_cxr5p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="Armature" parent="boneco" index="0" unique_id=1680934425]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Skeleton3D" parent="boneco/Armature" index="0" unique_id=578965961]
+bones/0/position = Vector3(0, 0.7368262, -0.020831643)
+bones/1/rotation = Quaternion(-0.005648576, -1.4493298e-07, -2.6398975e-08, 0.999984)
+bones/2/rotation = Quaternion(0.0069546103, 1.5947855e-07, 4.1198916e-08, 0.9999758)
+bones/3/rotation = Quaternion(-0.0016163867, 0.034402512, -0.97334146, 0.22676054)
+bones/4/rotation = Quaternion(0.065720625, -0.0013190972, -0.16818447, 0.9835614)
+bones/6/rotation = Quaternion(-0.0016163362, -0.034402497, 0.9733414, 0.2267605)
+bones/7/rotation = Quaternion(0.065720655, 0.0013190927, 0.16818453, 0.98356146)
+bones/11/rotation = Quaternion(0.9984405, 0.009755666, -0.050867587, 0.0208294)
+bones/12/rotation = Quaternion(0.044146594, 2.1222482e-05, 0.00868142, 0.9989874)
+bones/13/rotation = Quaternion(-0.64122236, -0.027764391, -0.021150894, 0.76656103)
+bones/14/rotation = Quaternion(0.9984405, -0.009755664, 0.050867833, 0.020829396)
+bones/15/rotation = Quaternion(0.044146594, -2.1225742e-05, -0.008681411, 0.9989874)
+bones/16/rotation = Quaternion(-0.64122236, 0.027764391, 0.0211509, 0.76656103)
+
+[node name="Corpo" parent="boneco/Armature/Skeleton3D" index="0" unique_id=1530951506]
+material_override = SubResource("StandardMaterial3D_dtqjt")
+material_overlay = SubResource("StandardMaterial3D_5ncpa")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="boneco/Armature/Skeleton3D" index="1" unique_id=1880284100]
+transform = Transform3D(0.70715046, -0.70706147, -0.0014755521, 0.70700294, 0.7070618, 0.014500037, -0.009209111, -0.01129693, 0.99989367, 0.013900839, 1.2197502, -0.21610098)
+bone_name = "Holder"
+bone_idx = 10
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="boneco/Armature/Skeleton3D/BoneAttachment3D" unique_id=2007579912]
+material_overlay = SubResource("StandardMaterial3D_5ncpa")
+mesh = ExtResource("4_1e7my")
+
+[node name="Damage_box" type="Area3D" parent="boneco/Armature/Skeleton3D/BoneAttachment3D" unique_id=194026132]
+transform = Transform3D(1, -7.450581e-09, 4.656613e-09, -1.4901161e-08, 0.99999994, 0, -4.656613e-09, 0, 0.99999994, 0, 0, 0)
+collision_layer = 512
+collision_mask = 512
+
+[node name="D_B_colision" type="CollisionShape3D" parent="boneco/Armature/Skeleton3D/BoneAttachment3D/Damage_box" unique_id=1878918356]
+transform = Transform3D(1.0000064, 1.18190655e-07, 6.891787e-08, 1.1447992e-07, 1.0000134, -1.2014061e-07, 3.4458935e-08, -2.8312206e-07, 1.000003, -1.4901161e-08, -0.13867359, 4.4703484e-08)
+shape = SubResource("CylinderShape3D_1eb8a")
+disabled = true
+debug_color = Color(0.9882353, 0, 0.32941177, 1)
+
+[node name="IK_Perna_D" type="TwoBoneIK3D" parent="boneco/Armature/Skeleton3D" index="2" unique_id=129517299]
+transform = Transform3D(-0.9917167, 0, 0.12844458, 0, 1, 0, -0.12844458, 0, -0.9917167, -0.141, 0.025669098, -0.057307467)
+setting_count = 1
+settings/0/target_node = NodePath("Target_D")
+settings/0/pole_node = NodePath("Pole_D")
+settings/0/root_bone_name = "Cocha.R"
+settings/0/root_bone = 14
+settings/0/middle_bone_name = "Perna.R"
+settings/0/middle_bone = 15
+settings/0/pole_direction = 3
+settings/0/end_bone_name = "Pe.R"
+settings/0/end_bone = 16
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+
+[node name="Target_D" type="Marker3D" parent="boneco/Armature/Skeleton3D/IK_Perna_D" unique_id=2106745533]
+transform = Transform3D(1.0000005, 0, 0, 0, 1, 0, 0, 0, 1.0000005, 0, 0, 0)
+
+[node name="Pole_D" type="Marker3D" parent="boneco/Armature/Skeleton3D/IK_Perna_D" unique_id=1535258334]
+transform = Transform3D(1.0000007, 0, 0, 0, 1, 0, 0, 0, 1.0000007, 1.4901161e-08, 0.48027647, -0.33200002)
+
+[node name="RayFront_D" type="RayCast3D" parent="boneco/Armature/Skeleton3D/IK_Perna_D" unique_id=2116879728]
+transform = Transform3D(1.0000001, 0, 0, 0, 1, 0, 0, 0, 1.0000001, -0.004662603, 0.5, -0.12099998)
+
+[node name="RayBack_D" type="RayCast3D" parent="boneco/Armature/Skeleton3D/IK_Perna_D" unique_id=694828133]
+transform = Transform3D(1.0000001, 0, 0, 0, 0.9999999, 0, 0, 0, 0.99999994, -0.0011096448, 0.4966595, 0.11343234)
+
+[node name="IK_Perna_E" type="TwoBoneIK3D" parent="boneco/Armature/Skeleton3D" index="3" unique_id=288983267]
+transform = Transform3D(-0.99167114, 0, -0.1287956, 0, 1, 0, 0.1287956, 0, -0.99167114, 0.141, 0, -0.057307467)
+setting_count = 1
+settings/0/target_node = NodePath("Target_E")
+settings/0/pole_node = NodePath("Pole_E")
+settings/0/root_bone_name = "Cocha.L"
+settings/0/root_bone = 11
+settings/0/middle_bone_name = "Perna.L"
+settings/0/middle_bone = 12
+settings/0/pole_direction = 0
+settings/0/end_bone_name = "Pe.L"
+settings/0/end_bone = 13
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+
+[node name="Target_E" type="Marker3D" parent="boneco/Armature/Skeleton3D/IK_Perna_E" unique_id=1326517561]
+
+[node name="Pole_E" type="Marker3D" parent="boneco/Armature/Skeleton3D/IK_Perna_E" unique_id=1878064013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -0.332)
+
+[node name="RayFront_E" type="RayCast3D" parent="boneco/Armature/Skeleton3D/IK_Perna_E" unique_id=2036397829]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0046753734, 0.5, -0.12099832)
+
+[node name="RayBack_E" type="RayCast3D" parent="boneco/Armature/Skeleton3D/IK_Perna_E" unique_id=493337773]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000001, 0, 0, 0, 1, -0.0011127144, 0.5033405, 0.13056731)
+
+[node name="CopyTransform_D" type="CopyTransformModifier3D" parent="boneco/Armature/Skeleton3D" index="4" unique_id=1973626774]
+active = false
+setting_count = 1
+settings/0/amount = 1.0
+settings/0/apply_bone_name = "Pe.R"
+settings/0/apply_bone = 16
+settings/0/reference_type = 1
+settings/0/reference_node = NodePath("../IK_Perna_D/Target_D")
+settings/0/copy = 2
+settings/0/axes = 7
+settings/0/invert = 0
+settings/0/additive = true
+
+[node name="CopyTransform_E" type="CopyTransformModifier3D" parent="boneco/Armature/Skeleton3D" index="5" unique_id=1857046944]
+active = false
+setting_count = 1
+settings/0/amount = 1.0
+settings/0/apply_bone_name = "Pe.L"
+settings/0/apply_bone = 13
+settings/0/reference_type = 1
+settings/0/reference_node = NodePath("../IK_Perna_E/Target_E")
+settings/0/copy = 2
+settings/0/axes = 7
+settings/0/invert = 0
+settings/0/additive = true
+
+[node name="AnimationPlayer" parent="boneco" index="1" unique_id=301636373]
+libraries/ = SubResource("AnimationLibrary_dtqjt")
+
+[node name="AnimationTree" type="AnimationTree" parent="boneco" unique_id=841856207]
+tree_root = SubResource("AnimationNodeBlendTree_dtqjt")
+anim_player = NodePath("../AnimationPlayer")
+parameters/Movimentacao/current_state = "Idle"
+parameters/Movimentacao/transition_request = ""
+parameters/Movimentacao/current_index = 0
+parameters/Pegar_arma/active = false
+parameters/Pegar_arma/internal_active = false
+parameters/Pegar_arma/request = 0
+parameters/Idle_Switch/blend_amount = 0.0
+parameters/Guardar_arma/active = false
+parameters/Guardar_arma/internal_active = false
+parameters/Guardar_arma/request = 0
+parameters/Attack_01/active = false
+parameters/Attack_01/internal_active = false
+parameters/Attack_01/request = 0
+parameters/Attack_02/active = false
+parameters/Attack_02/internal_active = false
+parameters/Attack_02/request = 0
+parameters/Attack_03/active = false
+parameters/Attack_03/internal_active = false
+parameters/Attack_03/request = 0
+parameters/TimeScale/scale = 2.0
+"parameters/TimeScale 2/scale" = 1.5
+"parameters/TimeScale 3/scale" = 1.5
+parameters/StateMachine/BlendTree/TimeScale/scale = 2.0
+"parameters/StateMachine/BlendTree 2/TimeScale/scale" = 2.0
+parameters/Pegar_arma+atacar/active = false
+parameters/Pegar_arma+atacar/internal_active = false
+parameters/Pegar_arma+atacar/request = 0
+
+[node name="Colisão" type="CollisionShape3D" parent="." unique_id=1617529544]
+shape = SubResource("CapsuleShape3D_1eb8a")
+debug_color = Color(0, 0.6, 1, 1)
+
+[node name="Camera_m" type="Node3D" parent="." unique_id=666094852]
+
+[node name="Pivot" type="Node3D" parent="Camera_m" unique_id=1285931062]
+
+[node name="Camera3D" type="Camera3D" parent="Camera_m/Pivot" unique_id=1241876919]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 5, 6)
+
+[node name="Pos_cam_l-off" type="Marker3D" parent="Camera_m/Pivot" unique_id=2045125246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 5)
+
+[node name="Pos_cam_l-on" type="Marker3D" parent="Camera_m/Pivot" unique_id=925523972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3, 4.5)
+
+[node name="Mira_nuvem" type="Marker3D" parent="Camera_m" unique_id=1669024740]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -1.703476)
+gizmo_extents = 1.06
+
+[node name="Lock_area" type="Area3D" parent="." unique_id=609970882]
+collision_layer = 0
+collision_mask = 256
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lock_area" unique_id=2109538072]
+shape = SubResource("SphereShape3D_1eb8a")
+debug_color = Color(0.6431373, 0.6431373, 0.32941177, 1)
+
+[node name="Interface" parent="." unique_id=763883921 instance=ExtResource("12_o3h8g")]
+texture_filter = 1
+
+[node name="Target" type="AnimatedSprite3D" parent="Interface" unique_id=1405812023]
+transform = Transform3D(1, 1.7484555e-07, 0, -1.7484555e-07, 1, 0, 0, 0, 1, 0, 0, -4.8317003)
+layers = 1048575
+no_depth_test = true
+sprite_frames = SubResource("SpriteFrames_1eb8a")
+animation = &"Find"
+
+[node name="Delay" type="Timer" parent="." unique_id=772872240]
+wait_time = 2.0
+one_shot = true
+
+[node name="On_Guard" type="Timer" parent="." unique_id=1766184349]
+wait_time = 5.0
+one_shot = true
+
+[connection signal="body_entered" from="Lock_area" to="." method="_on_lock_area_body_entered"]
+[connection signal="timeout" from="Delay" to="." method="_on_delay_timeout"]
+[connection signal="timeout" from="On_Guard" to="." method="_on_on_guard_timeout"]
+
+[editable path="boneco"]
+[editable path="Interface"]
+[editable path="Interface/Barra_vida"]
