@@ -2,7 +2,7 @@
 Controlador 3d inspirado em KH2
 
 É possível jogar este protótipo pelo browser no itch.io, acessível pelo seguinte link:
-
+https://mangteus.itch.io/character-3d
 
 Este projeto teve como objetivo servir como uma forma de aprendizado em desenvolvimento de jogos, da modelagem 3D ao código. 
 
