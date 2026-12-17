@@ -151,12 +151,16 @@ func shoot() -> void: #mecanica de atirar
 		nova_nuvem.position = mira.global_position
 		nova_nuvem.rotation = mira.global_rotation
 		get_parent().add_child(nova_nuvem)
+		#IA
 		nova_nuvem.mort.connect(_on_nuvem_despawn)
+		#
 		var dir = (camera_m.transform.basis*Vector3(0, 0, 1)).normalized()
 		nova_nuvem.velocity = -8 * dir
-		
+
+#IA
 func _on_nuvem_despawn(): #despaw de tiros/nuvens
 	n_shoots -=1
+#
 
 func comabt_state (): #set do estado
 	var in_combat = anim_tree.get("parameters/Idle_Switch/blend_amount") #blend da animação de combate
